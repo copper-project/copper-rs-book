@@ -22,6 +22,7 @@ pipelines, and run everything with sub-microsecond deterministic scheduling.
 <span class="version-marker" data-version="1.1">v1.1</span>
 <span class="version-marker" data-version="1.2">v1.2</span>
 <span class="version-marker" data-version="1.3">v1.3</span>
+<span class="version-marker" data-version="1.4">v1.4</span>
 </div>
 
 A marker means “available since this version” for a feature or the API shown. Under a heading,
