@@ -469,6 +469,12 @@ code when it is disabled, which is useful for applications whose background work
 still be active at a CopperList boundary. Replay then has message history but no task-state
 snapshots to restore.
 
+<span class="version-marker" data-version="1.4">v1.4</span>
+If you use [async logging](./troubleshooting-performance.md#enable-async-cl-io),
+check the `id` values when you [extract CopperLists](#step-4-extract-copperlists)
+from a run. For example, if `41` is followed by `43`, cycle `42` is missing
+from the recording. If a keyframe was scheduled for that cycle, it is missing too.
+
 ## Streaming to a ground station
 
 <span class="version-marker" data-version="1.2">v1.2</span>

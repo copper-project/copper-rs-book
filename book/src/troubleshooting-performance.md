@@ -91,24 +91,29 @@ or [Q5](#q5-do-you-have-a-long-cpu-bound-pipeline).
 
 ## Enable `async-cl-io`
 
-Use this when the **task path is fine**, but the **end of the CopperList is too expensive**.
-
-What it does:
-
-- keeps the DAG execution on the main loop
-- queues the completed CopperList to a dedicated serializer thread
-- recycles the slot later when serialization finishes
-
-Minimal feature forwarding:
+If tasks finish on time but writing each CopperList delays the next cycle,
+enable async logging to move that work off the main loop. Add this entry to
+the `[features]` section of your application's `Cargo.toml`:
 
 ```toml
 [features]
 async-cl-io = ["cu29/async-cl-io"]
 ```
 
+From the application directory, repeat the workload with the feature enabled:
+
 ```bash
 cargo run --features async-cl-io
 ```
+
+Compare the cycle rate with your previous run. If you need a complete recording,
+also check whether the logger kept up under load.
+
+<span class="version-marker" data-version="1.4">v1.4</span>
+If the logger drops a CopperList under load, it also drops any keyframe
+scheduled for that cycle. [Check the recorded cycle IDs](./logging-replay.md#step-4-extract-copperlists)
+for gaps. If you find gaps, [reduce the logging volume](#reduce-logging-volume)
+and repeat the same workload.
 
 <span class="version-markers"><span class="version-marker" data-version="1.1" title="Minimum patch on the 1.1 release line">v1.1.4</span> <span class="version-marker" data-version="1.2" title="Minimum patch on the 1.2 release line; also available in newer releases">v1.2.2</span></span>
 Regular background tasks skip empty inputs by default:
