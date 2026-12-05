@@ -106,7 +106,7 @@ This is the fast path for readers who already know what kind of bottleneck they 
 
 | Knob | What it changes | Typical symptom |
 |---|---|---|
-| `async-cl-io` | Moves CopperList output to a worker. <span class="version-marker" data-version="1.4">v1.4</span> The same worker writes the associated keyframe. | Task latencies are fine, but end-of-CL overhead is too high |
+| `async-cl-io` | [Moves CopperList logging off the main loop](./troubleshooting-performance.md#enable-async-cl-io) | Task latencies are fine, but end-of-CL overhead is too high |
 | `parallel-rt` + `runtime.planner` | Enables an explicitly selected concurrent execution plan | Several CPU-bound stages are back to back and the global rate is too low |
 | `mmap-fsync` | Forces file `sync_all()` on section flush | The system runs fine for a while, then collapses under dirty-page / writeback pressure |
 | `background: true` | Runs one compatible source or task on the `background` thread pool and returns `None` while it is still busy | One isolated stage is too slow, but it does not need to block every cycle |

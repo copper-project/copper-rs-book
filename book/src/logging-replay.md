@@ -435,12 +435,10 @@ still be active at a CopperList boundary. Replay then has message history but no
 snapshots to restore.
 
 <span class="version-marker" data-version="1.4">v1.4</span>
-With `async-cl-io`, Copper writes each completed CopperList and its associated
-keyframe through one worker. The keyframe precedes its CopperList. Serial capture
-has two spare buffers; if both remain in flight, Copper skips freezing the next
-scheduled keyframe and rejects its CopperList too. The dropped counters advance
-and the recording retains an observable gap in CopperList IDs. Explicit shutdown
-drains accepted output and reports flush failures.
+If you use [async logging](./troubleshooting-performance.md#enable-async-cl-io),
+check the `id` values when you [extract CopperLists](#step-4-extract-copperlists)
+from a run. For example, if `41` is followed by `43`, cycle `42` is missing
+from the recording. If a keyframe was scheduled for that cycle, it is missing too.
 
 ## Streaming to a ground station
 
