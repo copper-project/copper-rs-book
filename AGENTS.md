@@ -23,8 +23,8 @@ implementation details.
 - The previous amber/green/cyan-blue/muddy-brown version-marker palette is
   explicitly rejected. Do not restore it or introduce a similar palette.
 - Do not use cyan/teal accents or mustard/brown badge backgrounds in this project.
-- Version markers use Mocha Rosewater (1.0), Pink (1.1), Mauve (1.2), and
-  Lavender (1.3), with Mocha Base text. Keep these exact colors across themes.
+- Version markers use Mocha Rosewater (1.0), Pink (1.1), Mauve (1.2),
+  Lavender (1.3), and Peach (1.4), with Mocha Base text. Keep these exact colors across themes.
 - Keep version text visible and verify text/background contrast when styling badges.
 
 ## Build a complete learning path
@@ -61,8 +61,9 @@ implementation details.
 - Do not refer to pull requests, development branches, commit IDs, merge order,
   or implementation history in chapter prose. Link to stable repository paths,
   released documentation, or other chapters for further reading.
-- Describe unreleased features by the version readers need, such as
-  `1.3.0-dev`, and state experimental status when it affects their use.
+- Use the target release number (for example, `1.4`) in chapter prose and
+  version markers. Omit development and release-candidate suffixes. State
+  experimental status separately when it affects use.
 - Keep a chapter focused on its concept. Link to prerequisites and related
   tutorials instead of duplicating a long reference or introducing unrelated
   features.

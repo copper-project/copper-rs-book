@@ -1,8 +1,6 @@
 # Setting Up Your Environment
 
-Use the development checkout named in the
-[edition notice](./introduction.md#reading-version-markers). Before building a
-project, we need Rust 1.95 or newer and the Copper project bootstrap tool.
+For the Copper 1.4 examples, we need Rust 1.98 or newer and the Copper project bootstrap tool.
 
 ## Install Rust
 
@@ -33,12 +31,10 @@ cargo install cargo-cunew
 Generate a new project directly:
 
 ```bash
-cargo cunew --source git --git-branch master my_project
+cargo cunew --source git --git-branch release/1.4 my_project
 ```
 
-This selects the development code used by these chapters and generates a complete
-project. All Copper dependencies use the same source. For a released application,
-select a release supported by the feature you want to use.
+This generates a project with its Copper dependencies on the 1.4 release line.
 
 For more details, see the official documentation:
 <https://copper-project.github.io/copper-rs/Project-Templates/>
