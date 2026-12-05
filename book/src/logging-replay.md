@@ -453,6 +453,34 @@ logging: (
 ),
 ```
 
+### Limit how far local logging falls behind
+
+When a robot produces data faster than its SD card can write it, stopping the
+robot can leave seconds of logs waiting to reach disk. In **Copper 1.5.0-dev**,
+a growing Linux mmap log can shed ordinary CopperLists to give keyframes
+priority and keep the backlog manageable. The local recording will have gaps.
+
+Enable `cu29/async-cl-io` and `cu29/mmap-writeback-stats` in your application
+build. In the existing `logging` block in `copperconfig.ron`, set
+`shedding_lag_target_ms` to the time you can tolerate for the retained output
+to finish syncing **if production stops now**. For example, this gives the
+logger a one-second target:
+
+```ron
+logging: (
+    shedding_lag_target_ms: 1000,
+),
+```
+
+Copper estimates drain time from the queued work and observed write speed.
+Actual sync time can exceed the target. If you have measured sustained writes
+on the log filesystem, you can also set `sustained_write_mib_s` to that rate
+in whole MiB/s to seed the estimate. Omitting the lag target or setting it to
+zero disables this shedding policy in an application.
+
+For a storage benchmark and an example target sweep, see
+[Measure the log volume and tune shedding](./troubleshooting-performance.md#measure-the-log-volume-and-tune-shedding).
+
 ### Task-state keyframes
 
 <span class="version-marker" data-version="1.2">v1.2</span>
