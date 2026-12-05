@@ -260,6 +260,130 @@ After enabling it, measure the cost. If the throughput penalty is too large:
 - experiment with `section_size_mib` and `slab_size_mib`
 - or accept the default async writeback and provision the storage path better
 
+## Measure the log volume and tune shedding
+
+Measure sustained writes on the filesystem where Copper records its logs.
+Use fresh files and a recording interval long enough to see whether the
+initial write rate holds. On one ext4 NVMe volume, the last three
+minutes of a fresh-file pass delivered about 0.61 GB/s. Later, as fio overwrote
+already allocated space, a five-minute window averaged 1.43 GB/s. An SD card
+on the same host sustained about 84 MB/s. Use the workload that resembles the
+robot's recording session.
+
+### Estimate sustained write speed with fio
+
+On Linux, install `fio` and `jq` and run the following in Bash. First set
+`volume` to a writable directory on the actual log filesystem. This test
+needs at least 8 GiB of free space plus working headroom. It writes four fresh
+2 GiB files in order, syncs every GiB and at the end of each file, and reports
+the delivered rate for each pass. The scratch files are removed on exit.
+
+```bash
+volume=/path/to/log/volume
+size=2GiB
+(
+  set -eu -o pipefail
+  scratch=$(mktemp -d -- "$volume/copper-fio.XXXXXXXX")
+  trap 'rm -rf -- "$scratch"' EXIT
+  for pass in 1 2 3 4; do
+    fio --name="pass-$pass" --filename="$scratch/$pass" --size="$size" \
+      --kb_base=1000 --rw=write --bs=1MiB --ioengine=psync --iodepth=1 \
+      --direct=0 --fallocate=none --fdatasync=1024 --end_fsync=1 \
+      --output-format=json |
+      jq -er '.jobs[0] | select(.error == 0) |
+        "\(.jobname): \(.write.bw_bytes / 1048576 | round) MiB/s over \(.write.runtime / 1000) s"'
+  done
+)
+```
+
+If the passes finish in seconds, increase `size` within the available space
+so each pass lasts several minutes. If rates keep falling, the test has yet to establish a sustained
+rate. When the later passes agree, use their approximate rate in whole MiB/s
+for `logging.sustained_write_mib_s`. You can leave this optional starting
+estimate unset when the volume's performance varies widely.
+
+### Read the ConsoleMon BW tab
+
+<span class="version-marker" data-version="1.4">v1.4</span>
+On Linux, open the **BW** tab in ConsoleMon. **Device busy** shows how much time the backing
+block device spent doing I/O across all processes when Linux exposes that
+statistic for the log filesystem. **Logger input** shows how many MiB/s Copper accepted into the
+local log. Compare the two graphs over the same five-second window. The input
+graph scales with traffic. Its dashed line marks your optional
+`logging.sustained_write_mib_s` measurement, so bursts above it stay visible.
+
+If device activity rises while logger input falls, check **Estimated drain**
+and the dropped CopperList count. Copper may be flushing an earlier backlog
+or shedding new records. Reads and writes from other processes can also keep
+the drive busy. Check per-process I/O to identify competing workloads. An
+NVMe drive can show 100% busy and still have capacity for parallel requests.
+
+### Choose a drain target
+
+<span class="version-marker" data-version="1.4">v1.4</span>
+With the Linux async logger and writeback statistics enabled, start with the
+[local shedding configuration](./logging-replay.md#limit-how-far-local-logging-falls-behind).
+Pick the time your robot can tolerate waiting for local logs to sync after
+production stops. A shorter target sheds ordinary CopperLists earlier. A
+longer target lets more data accumulate and may recover more of the recording.
+
+From a Copper 1.4 source checkout containing `cu-log-stresstest`, run
+the same workload for each target. This SD example uses the `volume` directory
+set above and a measured reference of 81 MiB/s. Allow at least 12 GiB of free
+space per run. Substitute your measured rate and your robot's tick and payload
+rates. To find the tradeoff under overload, offer more than the volume can
+sustain.
+
+```bash
+for target in 200 500 1000 2000; do
+  cargo run --release -p cu-log-stresstest --no-default-features \
+    --features async-cl-io,writeback-stats -- "$volume" \
+    --hz 30 --seconds 120 --mib-per-second 100 --sustained-write-mib-s 81 \
+    --slab-mib 1024 --keyframe-interval 30 --shedding-lag-target-ms "$target" || break
+done
+```
+
+Compare recovered payload MiB/s, dropped CopperLists, replayed keyframes and
+the **measured** stop-through-final-sync time. Repeat in reverse order. On the
+SD card above, two runs per setting gave these results (throughput is for the
+final minute including shutdown sync):
+
+| Target | Recovered payload | Stop through final sync |
+| --- | --- | --- |
+| 200 ms | 54.6–54.8 MiB/s | 119–151 ms |
+| 500 ms | 62.8–63.4 MiB/s | 189–202 ms |
+| 1 s | 66.8–67.7 MiB/s | 332–371 ms |
+| 2 s | 68.2–69.0 MiB/s | 351–387 ms |
+
+On this card, 1 second recovered most of the throughput gain and retained
+every scheduled keyframe. A robot with a tighter shutdown budget might choose
+500 ms. The tool prints whole-run throughput; the final-minute measurements
+above exclude the initial burst.
+
+### Baselines for a fast SSD and an SD card
+
+These two ext4 recordings used async logging, eight CopperList slots,
+30 Hz and one keyframe per second. The WD_BLACK SN8100 2 TB NVMe was offered
+4,700 MiB/s for three minutes, and the USB-attached SD card was offered
+100 MiB/s for four minutes. The configured write-rate estimates were 580 and
+81 MiB/s respectively, based on fresh-file measurements. Each row below is
+one run under deliberate overload. Recovered throughput covers the final
+minute through final sync.
+
+| Volume | Shedding target | Recovered payload | Stop through final sync | Replayed / scheduled keyframes |
+| --- | --- | ---: | ---: | ---: |
+| NVMe SSD | Off | 561 MiB/s | 7.87 s | 32 / 180 |
+| NVMe SSD | 200 ms | 760 MiB/s | 425 ms | 180 / 180 |
+| SD card | Off | 70.0 MiB/s | 435 ms | 158 / 240 |
+| SD card | 200 ms | 54.0 MiB/s | 173 ms | 240 / 240 |
+
+Choose a target whose measured shutdown time and recovered payload meet your
+application's requirements on its own log volume. If your application
+needs every record, run at its intended payload rate and check for zero drops
+over a representative recording. Verify the drain time with realistic
+background I/O and disk fill, then set `logging.shedding_lag_target_ms` in
+the application's RON file.
+
 ## Background One Task
 
 Use this when **one isolated source or task** is too slow, but it does not need to block the whole loop.

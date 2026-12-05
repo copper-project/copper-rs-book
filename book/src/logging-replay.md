@@ -376,8 +376,7 @@ Copper's logger is designed for **zero-impact logging** on the critical path. He
    serialization is orders of magnitude faster than `format!()` or `serde_json`.
 
 3. **Memory-mapped I/O** -- The pre-allocated slabs are memory-mapped to the `.copper`
-   file. The OS handles flushing to disk asynchronously, so the robot's critical path
-   never blocks on disk I/O.
+   file. Linux normally writes modified pages to storage in the background.
 
 4. **Structured text logging** -- Even `debug!()` calls don't format strings at runtime.
    Instead, Copper stores a compact index and the raw values. The actual string formatting
@@ -452,6 +451,50 @@ logging: (
     section_size_mib: 100,
 ),
 ```
+
+### Limit how far local logging falls behind
+
+<span class="version-marker" data-version="1.4">v1.4</span>
+When logging outpaces storage, modified pages accumulate in RAM. Linux can
+stall writers while it flushes those pages. If the control loop has to wait
+for a write or for memory to become available, it can miss its next deadline.
+
+For a growing Linux mmap log, enable preemptive shedding to reduce that
+pressure. Copper uses the estimated time to drain pending writes to decide
+which ordinary CopperLists to skip before they enter the output queue.
+
+A missing CopperList breaks deterministic replay: you can still inspect later
+records, but to resume replay from known task state, restore the next recorded
+keyframe. Copper therefore gives keyframes priority and favors dropping
+ordinary CopperLists later in each keyframe interval. This helps preserve a
+longer replayable sequence after each keyframe. Under heavier pressure, gaps
+can occur earlier too.
+
+Enable `cu29/async-cl-io` and `cu29/mmap-writeback-stats` in your application
+build. In the existing `logging` block in `copperconfig.ron`, set
+`shedding_lag_target_ms` to the time you can tolerate for the retained output
+to finish syncing **if production stops now**. For example, this gives the
+logger a one-second target:
+
+```ron
+logging: (
+    shedding_lag_target_ms: 1000,
+),
+```
+
+Copper estimates drain time from the queued work and observed write speed.
+Actual sync time can exceed the target. If you have measured sustained writes
+on the log filesystem, you can also set `sustained_write_mib_s` to that rate
+in whole MiB/s. For example, add `sustained_write_mib_s: 81,` to the block
+above for the SD card measured at 81 MiB/s. Copper uses that rate until it has
+enough checkpoint measurements to estimate write speed. If you omit it,
+Copper starts estimating from the first measured checkpoint. ConsoleMon
+also draws the configured rate as a reference line. Copper can accept data
+above that line. Omitting the lag target or setting it to zero disables this
+shedding policy in an application.
+
+For a storage benchmark and an example target sweep, see
+[Measure the log volume and tune shedding](./troubleshooting-performance.md#measure-the-log-volume-and-tune-shedding).
 
 ### Task-state keyframes
 
