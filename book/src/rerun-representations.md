@@ -1,5 +1,6 @@
 # Visualizing Payloads with Rerun
 
+<span class="version-marker" data-version="1.4">v1.4</span>
 An attitude estimate is easier to check as three moving arrows than as three
 columns of numbers. Copper's `cu-ahrs` task estimates roll, pitch, and yaw from
 IMU measurements. Its `AhrsPose` output can also draw the robot's **Forward**,
@@ -11,7 +12,7 @@ debugger. The same conversion serves both workflows.
 
 ## Try the AHRS representation
 
-This exercise requires Copper **1.4.0-dev**, Rust **1.98 or newer**, and the
+This exercise requires Copper **1.4**, Rust **1.98 or newer**, and the
 **Rerun 0.43.x Viewer**. The representation API is experimental. Follow the
 [environment setup](./setup.md) and
 [Rerun Viewer installation guide](https://rerun.io/docs/getting-started/install-rerun/viewer)
@@ -22,7 +23,7 @@ repositories next to each other. If you already have these checkouts, use them
 instead of cloning again:
 
 ```bash
-git clone https://github.com/copper-project/copper-rs.git
+git clone --branch release/1.4 https://github.com/copper-project/copper-rs.git
 git clone https://github.com/copper-project/copper-rs-book.git
 cd copper-rs-book/examples/ahrs-rerun
 ```
@@ -116,7 +117,7 @@ just demo
 
 This requires `just` and the native build prerequisites described in
 [TimeTraveler's build instructions](https://github.com/copper-project/cu-timetraveler#building-from-source).
-Use a TimeTraveler checkout compatible with Copper 1.4.0-dev and Rerun 0.43.
+Use a TimeTraveler checkout compatible with Copper 1.4 and Rerun 0.43.
 The demo builds the viewer and replay binaries, records its fixture, and opens
 the viewer connected to the server.
 
