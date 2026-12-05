@@ -455,9 +455,9 @@ logging: (
 
 ### Limit how far local logging falls behind
 
+<span class="version-marker" data-version="1.4">v1.4</span>
 When a robot produces data faster than its SD card can write it, stopping the
-robot can leave seconds of logs waiting to reach disk. In **Copper 1.5.0-dev**,
-a growing Linux mmap log can shed ordinary CopperLists to give keyframes
+robot can leave seconds of logs waiting to reach disk. A growing Linux mmap log can shed ordinary CopperLists to give keyframes
 priority and keep the backlog manageable. The local recording will have gaps.
 
 Enable `cu29/async-cl-io` and `cu29/mmap-writeback-stats` in your application

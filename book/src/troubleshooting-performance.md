@@ -301,6 +301,7 @@ estimate unset when the volume's performance varies widely.
 
 ### Read the ConsoleMon BW tab
 
+<span class="version-marker" data-version="1.4">v1.4</span>
 On Linux, open the **BW** tab in ConsoleMon. **Device busy** shows the
 percentage of time the log’s backing block device spent doing I/O across all
 processes. **Logger input** shows how many MiB/s Copper accepted into the
@@ -316,13 +317,14 @@ NVMe drive can show 100% busy and still have capacity for parallel requests.
 
 ### Choose a drain target
 
+<span class="version-marker" data-version="1.4">v1.4</span>
 With the Linux async logger and writeback statistics enabled, start with the
 [local shedding configuration](./logging-replay.md#limit-how-far-local-logging-falls-behind).
 Pick the time your robot can tolerate waiting for local logs to sync after
 production stops. A shorter target sheds ordinary CopperLists earlier. A
 longer target lets more data accumulate and may recover more of the recording.
 
-From a Copper 1.5.0-dev source checkout containing `cu-log-stresstest`, run
+From a Copper 1.4 source checkout containing `cu-log-stresstest`, run
 the same workload for each target. This SD example uses the `volume` directory
 set above and a measured reference of 81 MiB/s. Allow at least 12 GiB of free
 space per run. Substitute your measured rate and your robot's tick and payload
