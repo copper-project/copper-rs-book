@@ -376,8 +376,7 @@ Copper's logger is designed for **zero-impact logging** on the critical path. He
    serialization is orders of magnitude faster than `format!()` or `serde_json`.
 
 3. **Memory-mapped I/O** -- The pre-allocated slabs are memory-mapped to the `.copper`
-   file. The OS handles flushing to disk asynchronously, so the robot's critical path
-   never blocks on disk I/O.
+   file. Linux normally writes modified pages to storage in the background.
 
 4. **Structured text logging** -- Even `debug!()` calls don't format strings at runtime.
    Instead, Copper stores a compact index and the raw values. The actual string formatting
@@ -456,10 +455,13 @@ logging: (
 ### Limit how far local logging falls behind
 
 <span class="version-marker" data-version="1.4">v1.4</span>
-If log data arrives faster than the destination can sustain writes, pending
-writes accumulate and can delay shutdown. For a growing Linux mmap log,
-Copper can shed ordinary CopperLists to give keyframes priority. The local
-recording will have gaps where those CopperLists were dropped.
+When logging outpaces storage, modified pages accumulate in RAM. Linux can
+stall writers while it flushes those pages. If the control loop has to wait
+for a write or for memory to become available, it can miss its next deadline.
+
+For a growing Linux mmap log, enable shedding to reduce that pressure. Copper
+drops ordinary CopperLists as the estimated backlog grows, giving keyframes
+priority and leaving gaps in the local recording.
 
 Enable `cu29/async-cl-io` and `cu29/mmap-writeback-stats` in your application
 build. In the existing `logging` block in `copperconfig.ron`, set
