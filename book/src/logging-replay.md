@@ -475,8 +475,13 @@ logging: (
 Copper estimates drain time from the queued work and observed write speed.
 Actual sync time can exceed the target. If you have measured sustained writes
 on the log filesystem, you can also set `sustained_write_mib_s` to that rate
-in whole MiB/s to seed the estimate. Omitting the lag target or setting it to
-zero disables this shedding policy in an application.
+in whole MiB/s. For example, add `sustained_write_mib_s: 81,` to the block
+above for a card that sustained 81 MiB/s. Copper uses that rate until it has
+enough checkpoint measurements to estimate write speed. If you omit it,
+Copper starts estimating from the first measured checkpoint. ConsoleMon
+also draws the configured rate as a reference line. Copper can accept data
+above that line. Omitting the lag target or setting it to zero disables this
+shedding policy in an application.
 
 For a storage benchmark and an example target sweep, see
 [Measure the log volume and tune shedding](./troubleshooting-performance.md#measure-the-log-volume-and-tune-shedding).

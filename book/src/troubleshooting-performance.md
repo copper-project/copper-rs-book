@@ -299,6 +299,21 @@ rate. When the later passes agree, use their approximate rate in whole MiB/s
 for `logging.sustained_write_mib_s`. You can leave this optional starting
 estimate unset when the volume's performance varies widely.
 
+### Read the ConsoleMon BW tab
+
+On Linux, open the **BW** tab in ConsoleMon. **Device busy** shows the
+percentage of time the log’s backing block device spent doing I/O across all
+processes. **Logger input** shows how many MiB/s Copper accepted into the
+local log. Compare the two graphs over the same five-second window. The input
+graph scales with traffic. Its dashed line marks your optional
+`logging.sustained_write_mib_s` measurement, so bursts above it stay visible.
+
+If device activity rises while logger input falls, check **Estimated drain**
+and the dropped CopperList count. Copper may be flushing an earlier backlog
+or shedding new records. Reads and writes from other processes can also keep
+the drive busy. Check per-process I/O to identify competing workloads. An
+NVMe drive can show 100% busy and still have capacity for parallel requests.
+
 ### Choose a drain target
 
 With the Linux async logger and writeback statistics enabled, start with the
