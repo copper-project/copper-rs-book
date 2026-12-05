@@ -459,9 +459,16 @@ When logging outpaces storage, modified pages accumulate in RAM. Linux can
 stall writers while it flushes those pages. If the control loop has to wait
 for a write or for memory to become available, it can miss its next deadline.
 
-For a growing Linux mmap log, enable shedding to reduce that pressure. Copper
-drops ordinary CopperLists as the estimated backlog grows, giving keyframes
-priority and leaving gaps in the local recording.
+For a growing Linux mmap log, enable preemptive shedding to reduce that
+pressure. Copper uses the estimated time to drain pending writes to decide
+which ordinary CopperLists to skip before they enter the output queue.
+
+A missing CopperList breaks deterministic replay: you can still inspect later
+records, but to resume replay from known task state, restore the next recorded
+keyframe. Copper therefore gives keyframes priority and favors dropping
+ordinary CopperLists later in each keyframe interval. This helps preserve a
+longer replayable sequence after each keyframe. Under heavier pressure, gaps
+can occur earlier too.
 
 Enable `cu29/async-cl-io` and `cu29/mmap-writeback-stats` in your application
 build. In the existing `logging` block in `copperconfig.ron`, set
