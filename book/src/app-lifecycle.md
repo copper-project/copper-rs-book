@@ -6,7 +6,7 @@ shutdown, and stop them. Both project templates use
 [application you built in the first project](./main-rs.md).
 
 <span class="version-marker" data-version="1.4">v1.4</span>
-Copper 1.4.0-dev adds experimental options for applications that need to decide
+Copper 1.4 adds experimental options for applications that need to decide
 when to stop, share a process with a UI, or switch between named missions.
 
 | What owns the decision? | What to use |
@@ -18,7 +18,7 @@ when to stop, share a process with a UI, or switch between named missions.
 
 ## Try a mission switch
 
-From the root of a Copper 1.4.0-dev checkout containing the supervised camera
+From the root of a Copper 1.4 checkout containing the supervised camera
 example, run this on your development machine with the default Cargo features.
 The camera is simulated.
 
