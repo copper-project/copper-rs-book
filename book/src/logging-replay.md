@@ -456,9 +456,10 @@ logging: (
 ### Limit how far local logging falls behind
 
 <span class="version-marker" data-version="1.4">v1.4</span>
-When a robot produces data faster than its SD card can write it, stopping the
-robot can leave seconds of logs waiting to reach disk. A growing Linux mmap log can shed ordinary CopperLists to give keyframes
-priority and keep the backlog manageable. The local recording will have gaps.
+If log data arrives faster than the destination can sustain writes, pending
+writes accumulate and can delay shutdown. For a growing Linux mmap log,
+Copper can shed ordinary CopperLists to give keyframes priority. The local
+recording will have gaps where those CopperLists were dropped.
 
 Enable `cu29/async-cl-io` and `cu29/mmap-writeback-stats` in your application
 build. In the existing `logging` block in `copperconfig.ron`, set
@@ -476,7 +477,7 @@ Copper estimates drain time from the queued work and observed write speed.
 Actual sync time can exceed the target. If you have measured sustained writes
 on the log filesystem, you can also set `sustained_write_mib_s` to that rate
 in whole MiB/s. For example, add `sustained_write_mib_s: 81,` to the block
-above for a card that sustained 81 MiB/s. Copper uses that rate until it has
+above for the SD card measured at 81 MiB/s. Copper uses that rate until it has
 enough checkpoint measurements to estimate write speed. If you omit it,
 Copper starts estimating from the first measured checkpoint. ConsoleMon
 also draws the configured rate as a reference line. Copper can accept data

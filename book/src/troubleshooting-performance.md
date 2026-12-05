@@ -257,11 +257,9 @@ After enabling it, measure the cost. If the throughput penalty is too large:
 
 ## Measure the log volume and tune shedding
 
-A manufacturer's sequential write figure describes a peak under specific test
-conditions. A robot records fresh files for minutes or hours, often through a
-filesystem on a partially full drive. RAM and the drive's fast write cache can
-absorb a short burst. Even a fast NVMe SSD can settle at a fraction of its
-advertised speed once that cache fills. On one ext4 NVMe volume, the last three
+Measure sustained writes on the filesystem where Copper records its logs.
+Use fresh files and a recording interval long enough to see whether the
+initial write rate holds. On one ext4 NVMe volume, the last three
 minutes of a fresh-file pass delivered about 0.61 GB/s. Later, as fio overwrote
 already allocated space, a five-minute window averaged 1.43 GB/s. An SD card
 on the same host sustained about 84 MB/s. Use the workload that resembles the
@@ -270,7 +268,7 @@ robot's recording session.
 ### Estimate sustained write speed with fio
 
 On Linux, install `fio` and `jq` and run the following in Bash. First set
-`volume` to a writable directory on the actual log filesystem. This SD example
+`volume` to a writable directory on the actual log filesystem. This test
 needs at least 8 GiB of free space plus working headroom. It writes four fresh
 2 GiB files in order, syncs every GiB and at the end of each file, and reports
 the delivered rate for each pass. The scratch files are removed on exit.
@@ -293,8 +291,8 @@ size=2GiB
 )
 ```
 
-On a fast SSD, increase `size` within the available space so the later passes
-last minutes. If rates keep falling, the test has yet to establish a sustained
+If the passes finish in seconds, increase `size` within the available space
+so each pass lasts several minutes. If rates keep falling, the test has yet to establish a sustained
 rate. When the later passes agree, use their approximate rate in whole MiB/s
 for `logging.sustained_write_mib_s`. You can leave this optional starting
 estimate unset when the volume's performance varies widely.
@@ -302,9 +300,9 @@ estimate unset when the volume's performance varies widely.
 ### Read the ConsoleMon BW tab
 
 <span class="version-marker" data-version="1.4">v1.4</span>
-On Linux, open the **BW** tab in ConsoleMon. **Device busy** shows the
-percentage of time the log’s backing block device spent doing I/O across all
-processes. **Logger input** shows how many MiB/s Copper accepted into the
+On Linux, open the **BW** tab in ConsoleMon. **Device busy** shows how much time the backing
+block device spent doing I/O across all processes when Linux exposes that
+statistic for the log filesystem. **Logger input** shows how many MiB/s Copper accepted into the
 local log. Compare the two graphs over the same five-second window. The input
 graph scales with traffic. Its dashed line marks your optional
 `logging.sustained_write_mib_s` measurement, so bursts above it stay visible.
@@ -374,9 +372,8 @@ minute through final sync.
 | SD card | Off | 70.0 MiB/s | 435 ms | 158 / 240 |
 | SD card | 200 ms | 54.0 MiB/s | 173 ms | 240 / 240 |
 
-For a similar NVMe workload, 200 ms is a useful first trial if a measured
-425 ms drain is acceptable. For a similar SD workload, try 500 ms and 1 s
-first. These runs shed ordinary records on both devices. If your application
+Choose a target whose measured shutdown time and recovered payload meet your
+application's requirements on its own log volume. If your application
 needs every record, run at its intended payload rate and check for zero drops
 over a representative recording. Verify the drain time with realistic
 background I/O and disk fill, then set `logging.shedding_lag_target_ms` in
