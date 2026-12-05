@@ -15,7 +15,7 @@ generate one and understand its layout.
 Use `cargo-cunew` with the workspace template:
 
 ```bash
-cargo cunew --template workspace --source git --git-branch master my_workspace
+cargo cunew --template workspace --source git --git-branch release/1.4 my_workspace
 ```
 
 This creates a `my_workspace/` directory with a full workspace layout.

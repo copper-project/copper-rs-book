@@ -391,7 +391,7 @@ without worrying about performance -- which is exactly why it logs everything by
 
 To use a custom payload, codec, storage backend, or packet transport, choose the
 extension point below. This map follows task messages and state snapshots through
-the APIs in this edition's **1.3.0-dev** checkout.
+the logging APIs.
 
 [![Task messages and state flowing through logging and logstream extension points](./images/copper-output-layers.svg)](./images/copper-output-layers.svg)
 

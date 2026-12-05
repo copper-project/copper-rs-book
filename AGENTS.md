@@ -61,8 +61,9 @@ implementation details.
 - Do not refer to pull requests, development branches, commit IDs, merge order,
   or implementation history in chapter prose. Link to stable repository paths,
   released documentation, or other chapters for further reading.
-- Describe unreleased features by the version readers need, such as
-  `1.3.0-dev`, and state experimental status when it affects their use.
+- Use the target release number (for example, `1.4`) in chapter prose and
+  version markers. Omit development and release-candidate suffixes. State
+  experimental status separately when it affects use.
 - Keep a chapter focused on its concept. Link to prerequisites and related
   tutorials instead of duplicating a long reference or introducing unrelated
   features.
