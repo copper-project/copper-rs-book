@@ -1,0 +1,288 @@
+<svg height="585.4" viewBox="0 0 1409.2 585.4" width="1409.2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<marker id="startarrow" markerHeight="7" markerWidth="10" orient="auto" refX="2" refY="3.5">
+<polygon fill="context-stroke" points="10 0, 10 7, 0 3.5"/>
+</marker>
+<marker id="endarrow" markerHeight="7" markerWidth="10" orient="auto" refX="8" refY="3.5">
+<polygon fill="context-stroke" points="0 0, 10 3.5, 0 7"/>
+</marker>
+<style type="text/css">
+.edge-hover .edge-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+.edge-hover:hover .edge-tooltip {
+  opacity: 1;
+}
+.edge-hover .edge-hover-point {
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+.edge-hover:hover .edge-hover-point {
+  opacity: 0.95;
+}
+</style>
+</defs>
+<rect fill="#000000" height="585.4" width="1409.2" x="0" y="0"/>
+<g>
+<rect fill="none" height="204.4" rx="10" ry="10" stroke="#6c7086" stroke-width="1" width="1277.2" x="20" y="20"/>
+<text dominant-baseline="middle" fill="#a6adc8" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="12px" font-weight="bold" text-anchor="start" x="26" y="32">
+Mission: Nested
+</text>
+<path d="M225,167.4 C235.66667,167.4,246.33333,167.4,257,167.4 C307.82,167.4,351.38,129,402.2,129 C412.86667,129,423.53333,129,434.2,129" fill="none" id="arrow0" marker-end="url(#endarrow)" stroke="#89b4fa" stroke-width="1"/>
+<path d="M585,111 C595.6667,111,606.3333,111,617,111 C667.82,111,711.38,120,762.2,120 C772.86664,120,783.5333,120,794.2,120" fill="none" id="arrow1" marker-end="url(#endarrow)" stroke="#a6e3a1" stroke-width="1"/>
+<path d="M945,120 C1007.64,120,1007.64,204.4,945,204.4 C654.73334,204.4,364.46667,204.4,74.2,204.4 C40,204.4,40,167.4,74.2,167.4" fill="none" id="arrow2" marker-end="url(#endarrow)" stroke="#f38ba8" stroke-width="1"/>
+<path d="M945,120 C975,120,975,150,945,150 C774.73334,150,604.4667,150,434.2,150 C398.8,150,398.8,111,434.2,111" fill="none" id="arrow3" marker-end="url(#endarrow)" stroke="#f38ba8" stroke-width="1"/>
+<path d="M945,120 C955.6667,120,966.3333,120,977,120 C1025.58,120,1067.22,120,1115.8,120 C1126.4667,120,1137.1333,120,1147.8,120" fill="none" id="arrow4" marker-end="url(#endarrow)" stroke="#f38ba8" stroke-width="1"/>
+<rect fill="#1e1e2e" height="68" stroke="none" stroke-width="0" width="140" x="79.60000000000002" y="108.4"/>
+<rect fill="#b4befe" height="32" stroke="none" stroke-width="0" width="140" x="79.60000000000002" y="108.4"/>
+<rect fill="none" height="32" stroke="#6c7086" stroke-width="1" width="140" x="79.60000000000002" y="108.4"/>
+<text dominant-baseline="middle" fill="#11111b" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="149.60000000000002" y="119.4">
+a
+</text>
+<text dominant-baseline="middle" fill="#313244" font-family="&apos;Noto Sans Mono&apos;" font-size="8px" font-weight="normal" text-anchor="middle" x="149.60000000000002" y="131.4">
+StageA
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="58" x="79.60000000000002" y="140.4"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="58" x="79.60000000000002" y="140.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="85.60000000000002" y="149.4">
+Inputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="58" x="79.60000000000002" y="158.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="85.60000000000002" y="167.4">
+in
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="82" x="137.60000000000002" y="140.4"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="82" x="137.60000000000002" y="140.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="213.60000000000002" y="149.4">
+Outputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="82" x="137.60000000000002" y="158.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="213.60000000000002" y="167.4">
+out0: u64
+</text>
+<rect fill="none" height="68" stroke="#6c7086" stroke-width="1.3" width="140" x="79.60000000000002" y="108.4"/>
+<rect fill="#1e1e2e" height="86" stroke="none" stroke-width="0" width="140" x="439.6" y="52"/>
+<rect fill="#b4befe" height="32" stroke="none" stroke-width="0" width="140" x="439.6" y="52"/>
+<rect fill="none" height="32" stroke="#6c7086" stroke-width="1" width="140" x="439.6" y="52"/>
+<text dominant-baseline="middle" fill="#11111b" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="509.6" y="63">
+b
+</text>
+<text dominant-baseline="middle" fill="#313244" font-family="&apos;Noto Sans Mono&apos;" font-size="8px" font-weight="normal" text-anchor="middle" x="509.6" y="75">
+Join
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="58" x="439.6" y="84"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="58" x="439.6" y="84"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="445.6" y="93">
+Inputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="58" x="439.6" y="102"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="445.6" y="111">
+in.1
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="58" x="439.6" y="120"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="445.6" y="129">
+in.0
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="82" x="497.6" y="84"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="82" x="497.6" y="84"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="573.6" y="93">
+Outputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="82" x="497.6" y="102"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="573.6" y="111">
+out0: u64
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="82" x="497.6" y="120"/>
+<text dominant-baseline="middle" fill="#45475a" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="573.6" y="129">
+—
+</text>
+<rect fill="none" height="86" stroke="#6c7086" stroke-width="1.3" width="140" x="439.6" y="52"/>
+<rect fill="#1e1e2e" height="68" stroke="none" stroke-width="0" width="140" x="799.6" y="61"/>
+<rect fill="#b4befe" height="32" stroke="none" stroke-width="0" width="140" x="799.6" y="61"/>
+<rect fill="none" height="32" stroke="#6c7086" stroke-width="1" width="140" x="799.6" y="61"/>
+<text dominant-baseline="middle" fill="#11111b" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="869.6" y="72">
+c
+</text>
+<text dominant-baseline="middle" fill="#313244" font-family="&apos;Noto Sans Mono&apos;" font-size="8px" font-weight="normal" text-anchor="middle" x="869.6" y="84">
+StageC
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="58" x="799.6" y="93"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="58" x="799.6" y="93"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="805.6" y="102">
+Inputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="58" x="799.6" y="111"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="805.6" y="120">
+in
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="82" x="857.6" y="93"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="82" x="857.6" y="93"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="933.6" y="102">
+Outputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="82" x="857.6" y="111"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="933.6" y="120">
+out0: u64
+</text>
+<rect fill="none" height="68" stroke="#6c7086" stroke-width="1.3" width="140" x="799.6" y="61"/>
+<rect fill="#1e1e2e" height="68" stroke="none" stroke-width="0" width="124" x="1153.2" y="61"/>
+<rect fill="#89b4fa" height="32" stroke="none" stroke-width="0" width="124" x="1153.2" y="61"/>
+<rect fill="none" height="32" stroke="#6c7086" stroke-width="1" width="124" x="1153.2" y="61"/>
+<text dominant-baseline="middle" fill="#11111b" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="1215.2" y="72">
+observe
+</text>
+<text dominant-baseline="middle" fill="#313244" font-family="&apos;Noto Sans Mono&apos;" font-size="8px" font-weight="normal" text-anchor="middle" x="1215.2" y="84">
+Observe
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="58" x="1153.2" y="93"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="58" x="1153.2" y="93"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="1159.2" y="102">
+Inputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="58" x="1153.2" y="111"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="start" x="1159.2" y="120">
+in
+</text>
+<rect fill="#313244" height="18" stroke="none" stroke-width="0" width="66" x="1211.2" y="93"/>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="1" width="66" x="1211.2" y="93"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="1271.2" y="102">
+Outputs
+</text>
+<rect fill="none" height="18" stroke="#6c7086" stroke-width="0.6" width="66" x="1211.2" y="111"/>
+<text dominant-baseline="middle" fill="#45475a" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="8px" font-weight="normal" text-anchor="end" x="1271.2" y="120">
+—
+</text>
+<rect fill="none" height="68" stroke="#6c7086" stroke-width="1.3" width="124" x="1153.2" y="61"/>
+<rect fill="#1e1e2e" height="321" rx="6" ry="6" stroke="#6c7086" stroke-width="0.6" width="262" x="1035.2" y="244.4"/>
+<text dominant-baseline="middle" fill="#a6adc8" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="11px" font-weight="bold" text-anchor="start" x="1043.2" y="257.9">
+Legend
+</text>
+<rect fill="#a6e3a1" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="269.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="274.4">
+Source
+</text>
+<rect fill="#b4befe" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="285.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="290.4">
+Task
+</text>
+<rect fill="#cba6f7" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="301.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="306.4">
+Stateless task
+</text>
+<rect fill="#b4befe" height="10" rx="2" ry="2" stroke="none" stroke-width="0" width="10" x="1043.2" y="317.4"/>
+<rect class="anytime-legend" fill="none" height="10" stroke="#cba6f7" stroke-dasharray="4,3" stroke-width="1.2" width="10" x="1043.2" y="317.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="322.4">
+Anytime task
+</text>
+<rect fill="#89b4fa" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="333.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="338.4">
+Sink
+</text>
+<rect fill="#f5c2e7" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="349.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="354.4">
+Bridge
+</text>
+<path d="M1043.2,382.4 C1064.5333,382.4,1085.8667,382.4,1107.2,382.4" fill="none" id="arrow5" marker-end="url(#endarrow)" stroke="#cdd6f4" stroke-width="1"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1119.2" y="382.4">
+Current iteration
+</text>
+<path d="M1043.2,406.4 C1064.5333,406.4,1085.8667,406.4,1107.2,406.4" fill="none" id="arrow6" marker-end="url(#endarrow)" stroke="#cdd6f4" stroke-width="1"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1119.2" y="406.4">
+Fixed delay
+</text>
+<path d="M1043.2,430.4 C1064.5333,430.4,1085.8667,430.4,1107.2,430.4" fill="none" id="arrow7" marker-end="url(#endarrow)" stroke="#cdd6f4" stroke-width="1"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1119.2" y="430.4">
+Future
+</text>
+<path d="M1043.2,454.4 C1064.5333,454.4,1085.8667,454.4,1107.2,454.4" fill="none" id="arrow8" marker-end="url(#endarrow)" stroke="#cdd6f4" stroke-dasharray="5,5" stroke-width="1"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1119.2" y="454.4">
+Inter-system
+</text>
+<text dominant-baseline="middle" fill="#a6adc8" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="bold" text-anchor="start" x="1043.2" y="482.4">
+Resources
+</text>
+<rect fill="#313244" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="493.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="498.4">
+Exclusive
+</text>
+<rect fill="#313244" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="509.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="514.4">
+Shared
+</text>
+<rect fill="#313244" height="10" rx="2" ry="2" stroke="#6c7086" stroke-width="0.6" width="10" x="1043.2" y="525.4"/>
+<text dominant-baseline="middle" fill="#cdd6f4" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="start" x="1057.2" y="530.4">
+Unused
+</text>
+<line stroke="#45475a" stroke-width="0.5" x1="1043.2" x2="1289.2" y1="546.4" y2="546.4"/>
+<text dominant-baseline="middle" fill="#a6adc8" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="end" x="1167.4" y="557.4">
+Created with
+</text>
+<a href="https://github.com/copper-project/copper-rs" rel="noopener noreferrer" target="_blank">
+<image height="16" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB3aWR0aD0iMjMuODE4NDkzbW0iCiAgIGhlaWdodD0iMjMuODE4NDkzbW0iCiAgIHZpZXdCb3g9IjAgMCAyMy44MTg0OTMgMjMuODE4NDkzIgogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmcxIgogICBzb2RpcG9kaTpkb2NuYW1lPSJjdTI5LnN2ZyIKICAgaW5rc2NhcGU6dmVyc2lvbj0iMS40IChlN2MzZmViMTAwLCAyMDI0LTEwLTA5KSIKICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiCiAgIHhtbG5zOnNvZGlwb2RpPSJodHRwOi8vc29kaXBvZGkuc291cmNlZm9yZ2UubmV0L0RURC9zb2RpcG9kaS0wLmR0ZCIKICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8c29kaXBvZGk6bmFtZWR2aWV3CiAgICAgaWQ9Im5hbWVkdmlldzEiCiAgICAgcGFnZWNvbG9yPSIjY2RkNmY0IgogICAgIGJvcmRlcmNvbG9yPSIjMWUxZTJlIgogICAgIGJvcmRlcm9wYWNpdHk9IjAuMjUiCiAgICAgaW5rc2NhcGU6c2hvd3BhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBpbmtzY2FwZTpwYWdlY2hlY2tlcmJvYXJkPSIwIgogICAgIGlua3NjYXBlOmRlc2tjb2xvcj0iI2NkZDZmNCIKICAgICBpbmtzY2FwZTpkb2N1bWVudC11bml0cz0ibW0iCiAgICAgaW5rc2NhcGU6em9vbT0iNC4xNDc5NTk4IgogICAgIGlua3NjYXBlOmN4PSIxMTEuMDE4NDMiCiAgICAgaW5rc2NhcGU6Y3k9IjM2LjE2MjM1NyIKICAgICBpbmtzY2FwZTp3aW5kb3ctd2lkdGg9IjI0NTUiCiAgICAgaW5rc2NhcGU6d2luZG93LWhlaWdodD0iMTQ2NCIKICAgICBpbmtzY2FwZTp3aW5kb3cteD0iMCIKICAgICBpbmtzY2FwZTp3aW5kb3cteT0iMCIKICAgICBpbmtzY2FwZTp3aW5kb3ctbWF4aW1pemVkPSIwIgogICAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9InN2ZzEiIC8+CiAgPGRlZnMKICAgICBpZD0iZGVmczEiIC8+CiAgPGcKICAgICBpZD0iZzUzIgogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xNjkuMDI2NzgsLTM4LjkyMjYyNikiPgogICAgPHJlY3QKICAgICAgIHN0eWxlPSJmaWxsOiM4OWI0ZmE7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjEuMDgyNjY7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiCiAgICAgICBpZD0icmVjdDE3NC00LTAtNS0xLTktMC01IgogICAgICAgd2lkdGg9IjIzLjgxODQ5MyIKICAgICAgIGhlaWdodD0iMjMuODE4NDkzIgogICAgICAgeD0iMTY5LjAyNjc4IgogICAgICAgeT0iMzguOTIyNjI2IgogICAgICAgcnk9IjEuODQ1MTA3IiAvPgogICAgPHJlY3QKICAgICAgIHN0eWxlPSJmaWxsOiM4OWI0ZmE7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiNjZGQ2ZjQ7c3Ryb2tlLXdpZHRoOjAuNTk1O3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2Utb3BhY2l0eToxIgogICAgICAgaWQ9InJlY3QxNzQtNC0wLTUtMS05LTAiCiAgICAgICB3aWR0aD0iMjAiCiAgICAgICBoZWlnaHQ9IjIwIgogICAgICAgeD0iMTcwLjkzNjAyIgogICAgICAgeT0iNDAuODMxODcxIgogICAgICAgcnk9IjAiIC8+CiAgICA8dGV4dAogICAgICAgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIKICAgICAgIHN0eWxlPSJmb250LXN0eWxlOm5vcm1hbDtmb250LXZhcmlhbnQ6bm9ybWFsO2ZvbnQtd2VpZ2h0OmJvbGQ7Zm9udC1zdHJldGNoOm5vcm1hbDtmb250LXNpemU6My41Mjc3OHB4O2ZvbnQtZmFtaWx5Ok9yYml0cm9uOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246J09yYml0cm9uIEJvbGQnO3RleHQtYWxpZ246ZW5kO3RleHQtYW5jaG9yOmVuZDtmaWxsOiNjZGQ2ZjQ7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiNhNmFkYzg7c3Ryb2tlLXdpZHRoOjA7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiCiAgICAgICB4PSIxODguNzg2NDEiCiAgICAgICB5PSI0NS45NTE1NTMiCiAgICAgICBpZD0idGV4dDQtMy02LTYtNy03LTgtMC05Ij48dHNwYW4KICAgICAgICAgc3R5bGU9ImZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6Ym9sZDtmb250LXN0cmV0Y2g6bm9ybWFsO2ZvbnQtc2l6ZTozLjUyNzc4cHg7Zm9udC1mYW1pbHk6T3JiaXRyb247LWlua3NjYXBlLWZvbnQtc3BlY2lmaWNhdGlvbjonT3JiaXRyb24gQm9sZCc7dGV4dC1hbGlnbjplbmQ7dGV4dC1hbmNob3I6ZW5kO2ZpbGw6I2NkZDZmNDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6I2E2YWRjODtzdHJva2Utd2lkdGg6MDtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIKICAgICAgICAgeD0iMTg4Ljc4NjQxIgogICAgICAgICB5PSI0NS45NTE1NTMiCiAgICAgICAgIGlkPSJ0c3BhbjUtOC0wLTQtNy02LTctNi0yIj48dHNwYW4KICAgICAgICAgICBkeT0iMCAwIgogICAgICAgICAgIGlkPSJ0c3BhbjUzLTAiCiAgICAgICAgICAgc3R5bGU9ImZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6Ym9sZDtmb250LXN0cmV0Y2g6bm9ybWFsO2ZvbnQtc2l6ZTozLjUyNzc4cHg7Zm9udC1mYW1pbHk6T3JiaXRyb247LWlua3NjYXBlLWZvbnQtc3BlY2lmaWNhdGlvbjonT3JiaXRyb24gQm9sZCc7dGV4dC1hbGlnbjplbmQ7dGV4dC1hbmNob3I6ZW5kO2ZpbGw6I2NkZDZmNDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6I2E2YWRjODtzdHJva2Utd2lkdGg6MDtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSI+Mjk8L3RzcGFuPjwvdHNwYW4+PC90ZXh0PgogICAgPHRleHQKICAgICAgIHhtbDpzcGFjZT0icHJlc2VydmUiCiAgICAgICBzdHlsZT0iZm9udC1zdHlsZTpub3JtYWw7Zm9udC12YXJpYW50Om5vcm1hbDtmb250LXdlaWdodDpub3JtYWw7Zm9udC1zdHJldGNoOm5vcm1hbDtmb250LXNpemU6OS4xNzIyMnB4O2ZvbnQtZmFtaWx5Ok9yYml0cm9uOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246T3JiaXRyb247bGV0dGVyLXNwYWNpbmc6MC41NTI5NzlweDtmaWxsOiNjZGQ2ZjQ7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiNjZGQ2ZjQ7c3Ryb2tlLXdpZHRoOjAuNDk1O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIKICAgICAgIHg9IjE3My42ODQwNSIKICAgICAgIHk9IjU1LjE5MjIwNyIKICAgICAgIGlkPSJ0ZXh0NTMiPjx0c3BhbgogICAgICAgICBpZD0idHNwYW41MyIKICAgICAgICAgc3R5bGU9ImZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6bm9ybWFsO2ZvbnQtc3RyZXRjaDpub3JtYWw7Zm9udC1zaXplOjkuMTcyMjJweDtmb250LWZhbWlseTpPcmJpdHJvbjstaW5rc2NhcGUtZm9udC1zcGVjaWZpY2F0aW9uOk9yYml0cm9uO2xldHRlci1zcGFjaW5nOjAuNTUyOTc5cHg7ZmlsbDojY2RkNmY0O3N0cm9rZTojY2RkNmY0O3N0cm9rZS13aWR0aDowLjQ5NTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLWRhc2hhcnJheTpub25lIgogICAgICAgICB4PSIxNzMuNjg0MDUiCiAgICAgICAgIHk9IjU1LjE5MjIwNyI+Q3U8L3RzcGFuPjwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" width="16" x="1171.4" xlink:href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB3aWR0aD0iMjMuODE4NDkzbW0iCiAgIGhlaWdodD0iMjMuODE4NDkzbW0iCiAgIHZpZXdCb3g9IjAgMCAyMy44MTg0OTMgMjMuODE4NDkzIgogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmcxIgogICBzb2RpcG9kaTpkb2NuYW1lPSJjdTI5LnN2ZyIKICAgaW5rc2NhcGU6dmVyc2lvbj0iMS40IChlN2MzZmViMTAwLCAyMDI0LTEwLTA5KSIKICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiCiAgIHhtbG5zOnNvZGlwb2RpPSJodHRwOi8vc29kaXBvZGkuc291cmNlZm9yZ2UubmV0L0RURC9zb2RpcG9kaS0wLmR0ZCIKICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8c29kaXBvZGk6bmFtZWR2aWV3CiAgICAgaWQ9Im5hbWVkdmlldzEiCiAgICAgcGFnZWNvbG9yPSIjY2RkNmY0IgogICAgIGJvcmRlcmNvbG9yPSIjMWUxZTJlIgogICAgIGJvcmRlcm9wYWNpdHk9IjAuMjUiCiAgICAgaW5rc2NhcGU6c2hvd3BhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBpbmtzY2FwZTpwYWdlY2hlY2tlcmJvYXJkPSIwIgogICAgIGlua3NjYXBlOmRlc2tjb2xvcj0iI2NkZDZmNCIKICAgICBpbmtzY2FwZTpkb2N1bWVudC11bml0cz0ibW0iCiAgICAgaW5rc2NhcGU6em9vbT0iNC4xNDc5NTk4IgogICAgIGlua3NjYXBlOmN4PSIxMTEuMDE4NDMiCiAgICAgaW5rc2NhcGU6Y3k9IjM2LjE2MjM1NyIKICAgICBpbmtzY2FwZTp3aW5kb3ctd2lkdGg9IjI0NTUiCiAgICAgaW5rc2NhcGU6d2luZG93LWhlaWdodD0iMTQ2NCIKICAgICBpbmtzY2FwZTp3aW5kb3cteD0iMCIKICAgICBpbmtzY2FwZTp3aW5kb3cteT0iMCIKICAgICBpbmtzY2FwZTp3aW5kb3ctbWF4aW1pemVkPSIwIgogICAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9InN2ZzEiIC8+CiAgPGRlZnMKICAgICBpZD0iZGVmczEiIC8+CiAgPGcKICAgICBpZD0iZzUzIgogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xNjkuMDI2NzgsLTM4LjkyMjYyNikiPgogICAgPHJlY3QKICAgICAgIHN0eWxlPSJmaWxsOiM4OWI0ZmE7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjEuMDgyNjY7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiCiAgICAgICBpZD0icmVjdDE3NC00LTAtNS0xLTktMC01IgogICAgICAgd2lkdGg9IjIzLjgxODQ5MyIKICAgICAgIGhlaWdodD0iMjMuODE4NDkzIgogICAgICAgeD0iMTY5LjAyNjc4IgogICAgICAgeT0iMzguOTIyNjI2IgogICAgICAgcnk9IjEuODQ1MTA3IiAvPgogICAgPHJlY3QKICAgICAgIHN0eWxlPSJmaWxsOiM4OWI0ZmE7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiNjZGQ2ZjQ7c3Ryb2tlLXdpZHRoOjAuNTk1O3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2Utb3BhY2l0eToxIgogICAgICAgaWQ9InJlY3QxNzQtNC0wLTUtMS05LTAiCiAgICAgICB3aWR0aD0iMjAiCiAgICAgICBoZWlnaHQ9IjIwIgogICAgICAgeD0iMTcwLjkzNjAyIgogICAgICAgeT0iNDAuODMxODcxIgogICAgICAgcnk9IjAiIC8+CiAgICA8dGV4dAogICAgICAgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIKICAgICAgIHN0eWxlPSJmb250LXN0eWxlOm5vcm1hbDtmb250LXZhcmlhbnQ6bm9ybWFsO2ZvbnQtd2VpZ2h0OmJvbGQ7Zm9udC1zdHJldGNoOm5vcm1hbDtmb250LXNpemU6My41Mjc3OHB4O2ZvbnQtZmFtaWx5Ok9yYml0cm9uOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246J09yYml0cm9uIEJvbGQnO3RleHQtYWxpZ246ZW5kO3RleHQtYW5jaG9yOmVuZDtmaWxsOiNjZGQ2ZjQ7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiNhNmFkYzg7c3Ryb2tlLXdpZHRoOjA7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiCiAgICAgICB4PSIxODguNzg2NDEiCiAgICAgICB5PSI0NS45NTE1NTMiCiAgICAgICBpZD0idGV4dDQtMy02LTYtNy03LTgtMC05Ij48dHNwYW4KICAgICAgICAgc3R5bGU9ImZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6Ym9sZDtmb250LXN0cmV0Y2g6bm9ybWFsO2ZvbnQtc2l6ZTozLjUyNzc4cHg7Zm9udC1mYW1pbHk6T3JiaXRyb247LWlua3NjYXBlLWZvbnQtc3BlY2lmaWNhdGlvbjonT3JiaXRyb24gQm9sZCc7dGV4dC1hbGlnbjplbmQ7dGV4dC1hbmNob3I6ZW5kO2ZpbGw6I2NkZDZmNDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6I2E2YWRjODtzdHJva2Utd2lkdGg6MDtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIKICAgICAgICAgeD0iMTg4Ljc4NjQxIgogICAgICAgICB5PSI0NS45NTE1NTMiCiAgICAgICAgIGlkPSJ0c3BhbjUtOC0wLTQtNy02LTctNi0yIj48dHNwYW4KICAgICAgICAgICBkeT0iMCAwIgogICAgICAgICAgIGlkPSJ0c3BhbjUzLTAiCiAgICAgICAgICAgc3R5bGU9ImZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6Ym9sZDtmb250LXN0cmV0Y2g6bm9ybWFsO2ZvbnQtc2l6ZTozLjUyNzc4cHg7Zm9udC1mYW1pbHk6T3JiaXRyb247LWlua3NjYXBlLWZvbnQtc3BlY2lmaWNhdGlvbjonT3JiaXRyb24gQm9sZCc7dGV4dC1hbGlnbjplbmQ7dGV4dC1hbmNob3I6ZW5kO2ZpbGw6I2NkZDZmNDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6I2E2YWRjODtzdHJva2Utd2lkdGg6MDtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSI+Mjk8L3RzcGFuPjwvdHNwYW4+PC90ZXh0PgogICAgPHRleHQKICAgICAgIHhtbDpzcGFjZT0icHJlc2VydmUiCiAgICAgICBzdHlsZT0iZm9udC1zdHlsZTpub3JtYWw7Zm9udC12YXJpYW50Om5vcm1hbDtmb250LXdlaWdodDpub3JtYWw7Zm9udC1zdHJldGNoOm5vcm1hbDtmb250LXNpemU6OS4xNzIyMnB4O2ZvbnQtZmFtaWx5Ok9yYml0cm9uOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246T3JiaXRyb247bGV0dGVyLXNwYWNpbmc6MC41NTI5NzlweDtmaWxsOiNjZGQ2ZjQ7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOiNjZGQ2ZjQ7c3Ryb2tlLXdpZHRoOjAuNDk1O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIKICAgICAgIHg9IjE3My42ODQwNSIKICAgICAgIHk9IjU1LjE5MjIwNyIKICAgICAgIGlkPSJ0ZXh0NTMiPjx0c3BhbgogICAgICAgICBpZD0idHNwYW41MyIKICAgICAgICAgc3R5bGU9ImZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6bm9ybWFsO2ZvbnQtc3RyZXRjaDpub3JtYWw7Zm9udC1zaXplOjkuMTcyMjJweDtmb250LWZhbWlseTpPcmJpdHJvbjstaW5rc2NhcGUtZm9udC1zcGVjaWZpY2F0aW9uOk9yYml0cm9uO2xldHRlci1zcGFjaW5nOjAuNTUyOTc5cHg7ZmlsbDojY2RkNmY0O3N0cm9rZTojY2RkNmY0O3N0cm9rZS13aWR0aDowLjQ5NTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLWRhc2hhcnJheTpub25lIgogICAgICAgICB4PSIxNzMuNjg0MDUiCiAgICAgICAgIHk9IjU1LjE5MjIwNyI+Q3U8L3RzcGFuPjwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" y="549.4"/>
+<text dominant-baseline="middle" fill="#89b4fa" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="end" text-decoration="underline" text-decoration-thickness="0.6" text-underline-offset="1" x="1237.2" y="557.4">
+Copper-rs
+</text>
+</a>
+<text dominant-baseline="middle" fill="#a6adc8" font-family="&apos;Noto Sans&apos;, sans-serif" font-size="10px" font-weight="normal" text-anchor="end" x="1289.2" y="557.4">
+v1.5.0-dev
+</text>
+</g>
+<g>
+<text dominant-baseline="middle" fill="#B2CEFC" font-family="&apos;Noto Sans Mono&apos;" font-size="7px" font-weight="bold" paint-order="stroke" stroke="#000000" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="329.6" y="140.20000000000002">
+u64
+</text>
+<g transform="translate(358.03016 137.2944)">
+<polygon class="delivery-offset" fill="#cba6f7" points="-14,0 -9,-8 9,-8 14,0 9,8 -9,8"/>
+<text dominant-baseline="central" fill="#181825" font-family="&apos;Noto Sans Mono&apos;" font-size="11" font-weight="bold" text-anchor="middle">
++2
+</text>
+</g>
+<text dominant-baseline="middle" fill="#C5EDC2" font-family="&apos;Noto Sans Mono&apos;" font-size="7px" font-weight="bold" paint-order="stroke" stroke="#000000" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="689.6" y="107.5">
+u64
+</text>
+<g transform="translate(718.0301599999999 118.05599999999998)">
+<polygon class="delivery-offset" fill="#cba6f7" points="-14,0 -9,-8 9,-8 14,0 9,8 -9,8"/>
+<text dominant-baseline="central" fill="#181825" font-family="&apos;Noto Sans Mono&apos;" font-size="11" font-weight="bold" text-anchor="middle">
++5
+</text>
+</g>
+<text dominant-baseline="middle" fill="#F7B4C6" font-family="&apos;Noto Sans Mono&apos;" font-size="7px" font-weight="bold" paint-order="stroke" stroke="#000000" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="509.6" y="214.9">
+u64
+</text>
+<g transform="translate(553.1400000000001 204.40000000000003)">
+<polygon class="delivery-offset" fill="#cba6f7" points="-14,0 -9,-8 9,-8 14,0 9,8 -9,8"/>
+<text dominant-baseline="central" fill="#181825" font-family="&apos;Noto Sans Mono&apos;" font-size="11" font-weight="bold" text-anchor="middle">
++4
+</text>
+</g>
+<g transform="translate(715.1400000000001 150)">
+<polygon class="delivery-offset" fill="#cba6f7" points="-14,0 -9,-8 9,-8 14,0 9,8 -9,8"/>
+<text dominant-baseline="central" fill="#181825" font-family="&apos;Noto Sans Mono&apos;" font-size="11" font-weight="bold" text-anchor="middle">
++4
+</text>
+</g>
+<circle cx="79.60000000000002" cy="167.4" fill="#6c7086" r="2.6"/>
+<circle cx="219.60000000000002" cy="167.4" fill="#6c7086" r="2.6"/>
+<circle cx="439.6" cy="111" fill="#6c7086" r="2.6"/>
+<circle cx="439.6" cy="129" fill="#6c7086" r="2.6"/>
+<circle cx="579.6" cy="111" fill="#6c7086" r="2.6"/>
+<circle cx="799.6" cy="120" fill="#6c7086" r="2.6"/>
+<circle cx="939.6" cy="120" fill="#6c7086" r="2.6"/>
+<circle cx="1153.2" cy="120" fill="#6c7086" r="2.6"/>
+<g transform="translate(1074.2 406.4)">
+<polygon class="delivery-offset" fill="#cba6f7" points="-14,0 -9,-8 9,-8 14,0 9,8 -9,8"/>
+<text dominant-baseline="central" fill="#181825" font-family="&apos;Noto Sans Mono&apos;" font-size="11" font-weight="bold" text-anchor="middle">
++2
+</text>
+</g>
+<g transform="translate(1074.2 430.4)">
+<polygon class="delivery-offset" fill="#cba6f7" points="-14,0 -9,-8 9,-8 14,0 9,8 -9,8"/>
+<text dominant-baseline="central" fill="#181825" font-family="&apos;Noto Sans Mono&apos;" font-size="11" font-weight="bold" text-anchor="middle">
++n
+</text>
+</g>
+</g>
+</svg>

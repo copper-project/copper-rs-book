@@ -24,7 +24,7 @@ implementation details.
   explicitly rejected. Do not restore it or introduce a similar palette.
 - Do not use cyan/teal accents or mustard/brown badge backgrounds in this project.
 - Version markers use Mocha Rosewater (1.0), Pink (1.1), Mauve (1.2),
-  Lavender (1.3), and Peach (1.4), with Mocha Base text. Keep these exact colors across themes.
+  Lavender (1.3), Peach (1.4), and Red (1.5), with Mocha Base text. Keep these exact colors across themes.
 - Keep version text visible and verify text/background contrast when styling badges.
 
 ## Build a complete learning path
