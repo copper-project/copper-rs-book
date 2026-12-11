@@ -23,12 +23,15 @@ pipelines, and run everything with sub-microsecond deterministic scheduling.
 <span class="version-marker" data-version="1.2">v1.2</span>
 <span class="version-marker" data-version="1.3">v1.3</span>
 <span class="version-marker" data-version="1.4">v1.4</span>
+<span class="version-marker" data-version="1.5">v1.5</span>
 </div>
 
 A marker means “available since this version” for a feature or the API shown. Under a heading,
 it applies to that section; beside a paragraph or list item, it applies only there.
 Features that predate 1.0 have no marker. Paired patch markers give the minimum
 patch on each release line when a feature was backported.
+
+The v1.5 marker identifies features in the upcoming Copper 1.5 release.
 
 Use the Copper release named in each tutorial, or a later compatible release.
 See [Setting Up](./setup.md) to create a project. Keep your application and its logreaders on the same version.
