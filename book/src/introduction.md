@@ -31,8 +31,6 @@ it applies to that section; beside a paragraph or list item, it applies only the
 Features that predate 1.0 have no marker. Paired patch markers give the minimum
 patch on each release line when a feature was backported.
 
-The v1.5 marker identifies features in the upcoming Copper 1.5 release.
-
 Use the Copper release named in each tutorial, or a later compatible release.
 See [Setting Up](./setup.md) to create a project. Keep your application and its logreaders on the same version.
 Experimental features are identified separately in their chapters.
