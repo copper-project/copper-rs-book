@@ -318,6 +318,135 @@ preserves the codes, but adding `base` would shift `drone` to code `1` and
 `ground` to code `2`. Use the generated app's `subsystem().code()` accessor
 instead of hard-coding the numbers in the table.
 
+### Share a bus across the fleet
+
+Drone 42 wants to ask every drone for a status update. Later it wants to
+ask just drone 17. Use one **bus** for both requests. The bus names the
+channels that can exchange a message type. Each receiver decides whether
+to act on a particular request.
+
+Start with the Copper 1.5 fleet above and a working [bridge](bridges.md)
+called `link` in `drone.ron`. Assume your app already has a `sender` task,
+a `listener` sink and a `demo::StatusRequest` payload with one field,
+`target_id: Option<u32>`. Only drones subscribe, so an instance ID is
+enough to select a destination.
+
+Configure the bridge's `Tx(id: "ask")` and `Rx(id: "requests")` channels
+to use the same transport topic on every drone. Add these entries to
+`cnx` in `drone.ron`.
+
+```ron
+(src: "sender", dst: "link/ask", msg: "demo::StatusRequest"),
+(src: "link/requests", dst: "listener", msg: "demo::StatusRequest"),
+```
+
+Add this field alongside `subsystems` in `multi_copper.ron`.
+
+```ron
+buses: [
+    (
+        id: "status",
+        publishers: ["drone/link/ask"],
+        subscribers: ["drone/link/requests"],
+        msg: "demo::StatusRequest",
+    ),
+],
+```
+
+Each path reads `subsystem/bridge/channel`. One entry covers all 200
+instances. Copper checks channel direction, local wiring, message types
+and bridge compatibility. Your bridge handles delivery. Naming the bus
+`status` does not configure a network topic or guarantee delivery.
+
+### Is this request for me?
+
+In the sender's `process` callback, choose one of these calls per request.
+
+```rust,ignore
+output.set_payload(demo::StatusRequest { target_id: None });     // All drones
+output.set_payload(demo::StatusRequest { target_id: Some(17) }); // Drone 17
+```
+
+In the listener's `process` callback, compare the target with the local
+robot's identity (the **ego** perspective). Put this before handling the
+request.
+
+```rust,ignore
+let Some(request) = input.payload() else {
+    return Ok(());
+};
+if let Some(target) = request.target_id
+    && target != ctx.instance_id()
+{
+    return Ok(());
+}
+```
+
+Every drone that receives the broadcast passes this check. For
+`Some(17)`, drone 18 can still receive the message but skips the work.
+If several subsystems subscribe, put the full destination pair in the
+payload and compare it with `(ctx.subsystem_code(), ctx.instance_id())`.
+
+### Who sent it?
+
+To accept requests only from drone 42, add this **provenance** check
+after the target check. Use a bridge that preserves sender metadata,
+such as the Copper Zenoh bridge with a Copper sender.
+
+```rust,ignore
+let Some(origin) = input.metadata.origin.as_ref() else {
+    return Ok(());
+};
+if origin.subsystem_code != ctx.subsystem_code() || origin.instance_id != 42 {
+    return Ok(());
+}
+println!("Drone {} accepted a request from drone 42", ctx.instance_id());
+```
+
+Here the sender must be a drone like the receiver. Ground robot 42 has
+the same instance ID but a different subsystem code. Missing provenance
+also causes the listener to skip the request.
+
+Try both requests from drone 42 with listeners on drones 17 and 18.
+For the broadcast, look for a line on both listeners. For the targeted
+request, only drone 17 should print. Repeat from drone 41 and both
+listeners should stay quiet.
+
+### Select senders and receivers with Zenoh routes
+
+Want drone 18 to skip requests for drone 17 before they reach its task?
+With the Copper 1.5 Zenoh bridge, give each drone its own subscription.
+Keep the bus and `cnx` entries above. In `drone.ron`, replace the two
+entries in the `link` bridge's `channels` list with these.
+
+```ron
+Tx(id: "ask", route: "fleet/drone/requests/17"),
+Rx(id: "requests", route: "fleet/drone/requests/{instance_id}"),
+```
+
+At bridge startup, Zenoh routes expand `{instance_id}` to the **local**
+Copper instance ID on both Tx and Rx. Drone 17 subscribes to
+`fleet/drone/requests/17` and drone 18 subscribes to
+`fleet/drone/requests/18`. Every sender using this configuration publishes
+to drone 17. Try sending `target_id: None` from drone 42. Only drone 17's
+subscription matches, even though the payload allows any receiver.
+
+To select by sender instead, put the local ID in the Tx route. Choose
+one row for the two `route` values and restart the apps.
+
+| Who should receive requests? | Tx on the sender | Rx on the listener |
+|---|---|---|
+| All drones on a shared topic | `fleet/drone/requests` | `fleet/drone/requests` |
+| All drones, with a topic per sender | `fleet/drone/from/{instance_id}` | `fleet/drone/from/*` |
+| All drones listening only to drone 42 | `fleet/drone/from/{instance_id}` | `fleet/drone/from/42` |
+| Only drone 17, from any sender | `fleet/drone/requests/17` | `fleet/drone/requests/{instance_id}` |
+
+The wildcard matches one path segment. Keep `drone` in the path so
+ground robot 42 can use a separate namespace. To change destinations
+on each request, use the shared topic and the target check above.
+You can still check provenance on any route. Configure peer connectivity
+separately in the Zenoh session.
+
 ## Instance-specific overrides for swarms
 
 When several robots share the same subsystem code but need different calibration data, keep
