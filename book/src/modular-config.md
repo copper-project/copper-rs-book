@@ -318,6 +318,100 @@ preserves the codes, but adding `base` would shift `drone` to code `1` and
 `ground` to code `2`. Use the generated app's `subsystem().code()` accessor
 instead of hard-coding the numbers in the table.
 
+### Share a bus across the fleet
+
+Drone 42 wants to ask every drone for a status update. Later it wants to
+ask just drone 17. Use one **bus** for both requests. The bus names the
+channels that can exchange a message type. Each receiver decides whether
+to act on a particular request.
+
+Start with the Copper 1.5 fleet above and a working [bridge](bridges.md)
+called `link` in `drone.ron`. Assume your app already has a `sender` task,
+a `listener` sink and a `demo::StatusRequest` payload with one field,
+`target_id: Option<u32>`. Only drones subscribe, so an instance ID is
+enough to select a destination.
+
+Configure the bridge's `Tx(id: "ask")` and `Rx(id: "requests")` channels
+to use the same transport topic on every drone. Add these entries to
+`cnx` in `drone.ron`.
+
+```ron
+(src: "sender", dst: "link/ask", msg: "demo::StatusRequest"),
+(src: "link/requests", dst: "listener", msg: "demo::StatusRequest"),
+```
+
+Add this field alongside `subsystems` in `multi_copper.ron`.
+
+```ron
+buses: [
+    (
+        id: "status",
+        publishers: ["drone/link/ask"],
+        subscribers: ["drone/link/requests"],
+        msg: "demo::StatusRequest",
+    ),
+],
+```
+
+Each path reads `subsystem/bridge/channel`. One entry covers all 200
+instances. Copper checks channel direction, local wiring, message types
+and bridge compatibility. Your bridge handles delivery. Naming the bus
+`status` does not configure a network topic or guarantee delivery.
+
+### Is this request for me?
+
+In the sender's `process` callback, choose one of these calls per request.
+
+```rust,ignore
+output.set_payload(demo::StatusRequest { target_id: None });     // All drones
+output.set_payload(demo::StatusRequest { target_id: Some(17) }); // Drone 17
+```
+
+In the listener's `process` callback, compare the target with the local
+robot's identity (the **ego** perspective). Put this before handling the
+request.
+
+```rust,ignore
+let Some(request) = input.payload() else {
+    return Ok(());
+};
+if let Some(target) = request.target_id
+    && target != ctx.instance_id()
+{
+    return Ok(());
+}
+```
+
+Every drone that receives the broadcast passes this check. For
+`Some(17)`, drone 18 can still receive the message but skips the work.
+If several subsystems subscribe, put the full destination pair in the
+payload and compare it with `(ctx.subsystem_code(), ctx.instance_id())`.
+
+### Who sent it?
+
+To accept requests only from drone 42, add this **provenance** check
+after the target check. Use a bridge that preserves sender metadata,
+such as the Copper Zenoh bridge with a Copper sender.
+
+```rust,ignore
+let Some(origin) = input.metadata.origin.as_ref() else {
+    return Ok(());
+};
+if origin.subsystem_code != ctx.subsystem_code() || origin.instance_id != 42 {
+    return Ok(());
+}
+println!("Drone {} accepted a request from drone 42", ctx.instance_id());
+```
+
+Here the sender must be a drone like the receiver. Ground robot 42 has
+the same instance ID but a different subsystem code. Missing provenance
+also causes the listener to skip the request.
+
+Try both requests from drone 42 with listeners on drones 17 and 18.
+For the broadcast, look for a line on both listeners. For the targeted
+request, only drone 17 should print. Repeat from drone 41 and both
+listeners should stay quiet.
+
 ## Instance-specific overrides for swarms
 
 When several robots share the same subsystem code but need different calibration data, keep
