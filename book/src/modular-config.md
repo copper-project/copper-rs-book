@@ -412,6 +412,41 @@ For the broadcast, look for a line on both listeners. For the targeted
 request, only drone 17 should print. Repeat from drone 41 and both
 listeners should stay quiet.
 
+### Select senders and receivers with Zenoh routes
+
+Want drone 18 to skip requests for drone 17 before they reach its task?
+With the Copper 1.5 Zenoh bridge, give each drone its own subscription.
+Keep the bus and `cnx` entries above. In `drone.ron`, replace the two
+entries in the `link` bridge's `channels` list with these.
+
+```ron
+Tx(id: "ask", route: "fleet/drone/requests/17"),
+Rx(id: "requests", route: "fleet/drone/requests/{instance_id}"),
+```
+
+At bridge startup, Zenoh routes expand `{instance_id}` to the **local**
+Copper instance ID on both Tx and Rx. Drone 17 subscribes to
+`fleet/drone/requests/17` and drone 18 subscribes to
+`fleet/drone/requests/18`. Every sender using this configuration publishes
+to drone 17. Try sending `target_id: None` from drone 42. Only drone 17's
+subscription matches, even though the payload allows any receiver.
+
+To select by sender instead, put the local ID in the Tx route. Choose
+one row for the two `route` values and restart the apps.
+
+| Who should receive requests? | Tx on the sender | Rx on the listener |
+|---|---|---|
+| All drones on a shared topic | `fleet/drone/requests` | `fleet/drone/requests` |
+| All drones, with a topic per sender | `fleet/drone/from/{instance_id}` | `fleet/drone/from/*` |
+| All drones listening only to drone 42 | `fleet/drone/from/{instance_id}` | `fleet/drone/from/42` |
+| Only drone 17, from any sender | `fleet/drone/requests/17` | `fleet/drone/requests/{instance_id}` |
+
+The wildcard matches one path segment. Keep `drone` in the path so
+ground robot 42 can use a separate namespace. To change destinations
+on each request, use the shared topic and the target check above.
+You can still check provenance on any route. Configure peer connectivity
+separately in the Zenoh session.
+
 ## Instance-specific overrides for swarms
 
 When several robots share the same subsystem code but need different calibration data, keep
