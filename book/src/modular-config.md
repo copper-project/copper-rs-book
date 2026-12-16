@@ -268,6 +268,56 @@ includes: [
 ]
 ```
 
+## Identifying robots in a fleet
+
+Can drone 17 and ground robot 17 share a network? Yes. Copper identifies a
+robot within a deployment by the pair `(subsystem_code, instance_id)`. Each
+subsystem has its own range of instance IDs.
+
+In Copper 1.5, suppose you already have a graph for each kind of robot in
+`drone.ron` and `ground.ron`. Set the `subsystems` field in the shared
+`multi_copper.ron` file to declare 200 drones and 100 ground robots.
+
+```ron
+subsystems: [
+    (id: "ground", config: "ground.ron", instances: 100),
+    (id: "drone", config: "drone.ron", instances: 200),
+],
+```
+
+The `instances` field is a count. It defaults to one, and IDs start at zero.
+Copper sorts subsystem names alphabetically and numbers them from zero, so
+`drone` gets code `0` even though it appears second.
+
+| Subsystem | Subsystem code | Instance IDs | Identity of robot 17 |
+|---|---|---|---|
+| `drone` | 0 | 0–199 | `(0, 17)` |
+| `ground` | 1 | 0–99 | `(1, 17)` |
+
+### Assign an ID at startup
+
+The manifest declares the fleet. Your launcher chooses which instance each
+runtime represents. For drone 17, add `.with_instance_id(17)` to the drone
+app's builder before `.build()`. Give every drone a different ID. If you
+omit this call, the builder defaults to `0`, so two drones using the default
+would have the same identity.
+
+Inside a [task callback](task-anatomy.md), read
+`(ctx.subsystem_code(), ctx.instance_id())`. On drone 17 you should see
+`(0, 17)`. On ground robot 17 the same expression gives `(1, 17)`.
+
+### Identify the sender of a message
+
+The task context identifies the local robot. When a received message carries
+a `CuMsgOrigin` in `msg.metadata.origin`, use both `origin.subsystem_code`
+and `origin.instance_id` to identify the sender. Checking only the instance
+ID would group both robots' messages together.
+
+Build all participants from the same subsystem list. Reordering the entries
+preserves the codes, but adding `base` would shift `drone` to code `1` and
+`ground` to code `2`. Use the generated app's `subsystem().code()` accessor
+instead of hard-coding the numbers in the table.
+
 ## Instance-specific overrides for swarms
 
 When several robots share the same subsystem code but need different calibration data, keep
