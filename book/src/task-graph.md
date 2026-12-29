@@ -180,6 +180,9 @@ If a source or regular task intentionally exposes an output that is unused in a 
 graph, point that connection at `dst: "__nc__"`. This keeps the output message type
 explicit without adding a dummy sink.
 
+<span class="version-marker" data-version="1.5">v1.5</span>
+A connection can also specify which iteration receives its message. See [Feedback Loops and Delayed Delivery](./feedback-loops.md) for self-loops and multi-task feedback.
+
 ## Compile-time constants
 
 <span class="version-marker" data-version="1.1">v1.1</span>
