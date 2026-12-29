@@ -1,13 +1,14 @@
 # Keeping state across a mission switch
 
+<span class="version-marker" data-version="1.5">v1.5</span>
 Imagine previewing a camera feed and then switching to recording. The
 preview ends on frame 3. You want the recording to begin on frame 4 so
 you can line up the footage with the rest of the run.
 
 Normally the [mission runner](./app-lifecycle.md) releases the first graph
 before building the second. Even a task with the same ID starts fresh.
-Copper 1.5 lets you choose which tasks pass state directly to the next
-[mission](./missions.md). Copper calls this **migration**.
+With **migration**, you choose which tasks pass state directly to the next
+[mission](./missions.md).
 
 > **The robot can keep moving while the control loop pauses.** The call to
 > `transition_to` runs synchronously. Even a driver that stays connected
@@ -16,7 +17,7 @@ Copper 1.5 lets you choose which tasks pass state directly to the next
 
 ## Try it with a frame counter
 
-From the root of a Copper 1.5 source checkout, run this example with Cargo
+From the root of the `copper-rs` checkout, run this example with Cargo
 and the default features. It generates frame numbers on your development
 machine and needs no camera.
 

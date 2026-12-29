@@ -32,7 +32,7 @@ implementation details.
 - Getting-started chapters must work from a fresh environment once their named
   prerequisites are installed. A later chapter may build on a specific earlier
   chapter; identify that starting state and link to it.
-- Feature tutorials must state their starting directory, Copper version or
+- Feature tutorials must state their starting directory, source
   checkout, required features and tools, and files the reader needs. Reuse an
   existing small example where it makes the path shorter.
 - Keep steps minimal, sequential, and sufficient. Include directory changes,
@@ -61,9 +61,20 @@ implementation details.
 - Do not refer to pull requests, development branches, commit IDs, merge order,
   or implementation history in chapter prose. Link to stable repository paths,
   released documentation, or other chapters for further reading.
-- Use the target release number (for example, `1.4`) in chapter prose and
-  version markers. Omit development and release-candidate suffixes. State
-  experimental status separately when it affects use.
+- Express feature availability **only in the minimum-version badge**. Never
+  hardcode the release in headings, prose, prerequisites, or checkout steps.
+  Keep required dependency versions in runnable snippets.
+- Follow `CONTRIBUTING.md` for marker placement and backports. For a whole
+  chapter, put the badge directly above the opening paragraph with no blank
+  line between them. For mixed versions, mark only the relevant passage.
+  Mission migration uses the following Copper README badge.
+
+  `<span class="version-marker" data-version="1.5">v1.5</span>`
+
+- Match the label and colors of the Copper README's `doc/static/version-X.Y.svg`
+  using the book's `version-marker` style. Check the legend in
+  `book/src/introduction.md` and `book/theme/brand.css`. Omit development
+  and release-candidate suffixes. State experimental status separately.
 - Keep a chapter focused on its concept. Link to prerequisites and related
   tutorials instead of duplicating a long reference or introducing unrelated
   features.
@@ -76,6 +87,8 @@ implementation details.
   Verify the resulting behavior, not only that Markdown renders. If execution
   requires unavailable hardware or tools, state that limitation in the PR and
   distinguish source verification from an executed example.
+- Check added text for missing badges and repeated release numbers. Verify
+  the rendered badge against the Copper README.
 - Build the book with `just build` and run `git diff --check`.
 - Keep PRs targeted to one learning gap. Write the PR description around what
   readers can now understand and accomplish, plus the validation performed.
