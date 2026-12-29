@@ -68,6 +68,11 @@
   --version-bg: #fab387;
 }
 
+.version-marker[data-version="1.5"] {
+  /* Red */
+  --version-bg: #f38ba8;
+}
+
 /* Section markers sit beside the opening text, which wraps below the badge. */
 .content main > p:has(> .version-marker, > .version-markers) {
   display: flow-root;
