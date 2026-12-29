@@ -36,6 +36,7 @@
   - [Transport and Receiver Reference](./logstream-reference.md)
 - [Using Missions](./missions.md)
 - [Choosing an Application Lifecycle](./app-lifecycle.md)
+- [Keeping State Across a Mission Switch](./mission-migration.md)
 
 ---
 
