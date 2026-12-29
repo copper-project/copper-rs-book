@@ -1,6 +1,6 @@
 # Setting Up Your Environment
 
-For the Copper 1.4 examples, we need Rust 1.98 or newer and the Copper project bootstrap tool.
+The examples in this chapter require Rust 1.98 or newer and the Copper project bootstrap tool.
 
 ## Install Rust
 
@@ -34,7 +34,7 @@ Generate a new project directly:
 cargo cunew --source git --git-branch release/1.4 my_project
 ```
 
-This generates a project with its Copper dependencies on the 1.4 release line.
+The selected branch determines which Copper dependencies the template uses.
 
 For more details, see the official documentation:
 <https://copper-project.github.io/copper-rs/Project-Templates/>

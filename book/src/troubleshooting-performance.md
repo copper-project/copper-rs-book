@@ -327,8 +327,8 @@ Pick the time your robot can tolerate waiting for local logs to sync after
 production stops. A shorter target sheds ordinary CopperLists earlier. A
 longer target lets more data accumulate and may recover more of the recording.
 
-From a Copper 1.4 source checkout containing `cu-log-stresstest`, run
-the same workload for each target. This SD example uses the `volume` directory
+From the root of your `copper-rs` checkout, run the same
+`cu-log-stresstest` workload for each target. This SD example uses the `volume` directory
 set above and a measured reference of 81 MiB/s. Allow at least 12 GiB of free
 space per run. Substitute your measured rate and your robot's tick and payload
 rates. To find the tradeoff under overload, offer more than the volume can
