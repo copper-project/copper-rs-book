@@ -48,6 +48,8 @@ mdBook generates the chapter numbers automatically from the order in `SUMMARY.md
 
 ## Version markers
 
+Keep feature availability out of chapter prose and setup instructions.
+Match the label and colors of the corresponding Copper README badge.
 Use a permanent minimum-version marker for features or documented APIs introduced
 in 1.0 or later. Leave features that predate 1.0 unmarked. Put a section marker at
 the start of its first paragraph, with no blank line between the marker and the
@@ -65,7 +67,8 @@ Paragraph describing the feature.
 `data-version` selects an official
 [Catppuccin Mocha](https://catppuccin.com/palette/#mocha) background: Rosewater
 `#f5e0dc` (1.0), Pink `#f5c2e7` (1.1), Mauve `#cba6f7` (1.2), Lavender
-`#b4befe` (1.3), or Peach `#fab387` (1.4). Text uses Mocha Base `#1e1e2e` in every theme. The previous
+`#b4befe` (1.3), Peach `#fab387` (1.4), or Red `#f38ba8` (1.5).
+Text uses Mocha Base `#1e1e2e` in every theme. The previous
 palette is banned by the project's visual-design rules in `AGENTS.md`.
 Keep the visible version text so color is never the only
 cue. For a patch-level minimum, keep the minor in `data-version` and write the
