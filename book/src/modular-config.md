@@ -270,11 +270,12 @@ includes: [
 
 ## Identifying robots in a fleet
 
+<span class="version-marker" data-version="1.5">v1.5</span>
 Can drone 17 and ground robot 17 share a network? Yes. Copper identifies a
 robot within a deployment by the pair `(subsystem_code, instance_id)`. Each
 subsystem has its own range of instance IDs.
 
-In Copper 1.5, suppose you already have a graph for each kind of robot in
+Suppose you already have a graph for each kind of robot in
 `drone.ron` and `ground.ron`. Set the `subsystems` field in the shared
 `multi_copper.ron` file to declare 200 drones and 100 ground robots.
 
@@ -325,7 +326,7 @@ ask just drone 17. Use one **bus** for both requests. The bus names the
 channels that can exchange a message type. Each receiver decides whether
 to act on a particular request.
 
-Start with the Copper 1.5 fleet above and a working [bridge](bridges.md)
+Start with the fleet above and a working [bridge](bridges.md)
 called `link` in `drone.ron`. Assume your app already has a `sender` task,
 a `listener` sink and a `demo::StatusRequest` payload with one field,
 `target_id: Option<u32>`. Only drones subscribe, so an instance ID is
@@ -415,7 +416,7 @@ listeners should stay quiet.
 ### Select senders and receivers with Zenoh routes
 
 Want drone 18 to skip requests for drone 17 before they reach its task?
-With the Copper 1.5 Zenoh bridge, give each drone its own subscription.
+Give each drone its own subscription on the Zenoh bridge.
 Keep the bus and `cnx` entries above. In `drone.ron`, replace the two
 entries in the `link` bridge's `channels` list with these.
 
