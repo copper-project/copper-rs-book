@@ -275,7 +275,7 @@ When the `#[copper_runtime]` macro processes a configuration with missions, it:
    a builder type, the filtered task graph, and the scheduling code.
 
 All of this happens at compile time. The final binary contains the code for every mission,
-but only the tasks belonging to the selected mission are instantiated at runtime.
+and each mission builds only its own tasks. During [state migration](./mission-migration.md), the old and new instances briefly coexist.
 
 ## A task can belong to multiple missions
 

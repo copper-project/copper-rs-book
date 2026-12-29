@@ -45,6 +45,7 @@ have finished. The first frame can arrive on a later iteration. Both
 `wait_until_ready` and `drain_until` drive the active graph, take a `CuDuration`
 timeout, and check a nonblocking device predicate. The application requests
 end-of-stream itself. See [Using Missions](./missions.md) to declare your own graphs.
+To keep a connection or estimate across the switch, see [Keeping State Across a Mission Switch](./mission-migration.md).
 
 ## Stop a single graph at a deadline
 
